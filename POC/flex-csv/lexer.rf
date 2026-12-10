@@ -1,0 +1,18 @@
+// lexer.rf - lexical rules for RIFT source (.rf)
+//
+// Format:
+//   rule NAME = "pattern";   emit a token of type NAME
+//   skip NAME = "pattern";   match and discard
+//
+// Patterns are POSIX extended regular expressions and must match the
+// whole lexeme. Longest match wins; on a tie, the rule listed first wins.
+
+skip  WHITESPACE  = "[[:space:]]+";
+skip  COMMENT     = "//[^[:cntrl:]]*";
+
+rule  KEYWORD     = "let";
+rule  IDENTIFIER  = "[A-Za-z_][A-Za-z0-9_]*";
+rule  LITERAL_INT = "[0-9]+";
+rule  OPERATOR    = "[-+*/]";
+rule  ASSIGN      = "=";
+rule  DELIMITER   = "[(){};,]";

@@ -1,0 +1,4 @@
+// hello.rf
+let x = 42;
+let y = x + 123 * 2;
+let z = y / x - 7;
