@@ -1,0 +1,7 @@
+// lists and comprehensions
+xs = [1, 2, 3, 4];
+sq = [ x * x | x <- xs, x > 2 ];
+dbl = [ x + x | x <- xs ];
+pairs = [ x + y | x <- xs, y <- xs, x < y ];
+k = [ (x + 1) * 2 | x <- xs, x > 3 ];
+e = [ ];
